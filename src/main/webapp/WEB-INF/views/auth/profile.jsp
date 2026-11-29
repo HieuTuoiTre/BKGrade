@@ -18,10 +18,10 @@
             <i class="fa-solid fa-graduation-cap me-2"></i> BKGrade Calc
         </a>
         <div class="ms-auto d-flex align-items-center gap-2">
-                <span class="text-white small me-2 d-none d-sm-inline">
-                    <i class="fa-solid fa-user-check me-1"></i>
-                    <c:out value="${sessionScope.currentUser.fullname}" />
-                </span>
+            <span class="text-white small me-2 d-none d-sm-inline">
+                <i class="fa-solid fa-circle-user me-1"></i>
+                <c:out value="${sessionScope.currentUser.fullname}" />
+            </span>
             <a href="${pageContext.request.contextPath}/grades" class="btn btn-outline-light btn-sm">
                 <i class="fa-solid fa-table-list me-1"></i> Bảng điểm
             </a>
