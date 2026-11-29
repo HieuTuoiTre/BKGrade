@@ -19,17 +19,21 @@
 <body class="bg-light d-flex flex-column min-vh-100">
 
     <!-- 1. THANH MENU (NAVBAR) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div class="container-fluid px-lg-4">
-            <a class="navbar-brand fw-bold" href="${pageContext.request.contextPath}/">
-                <i class="fa-solid fa-graduation-cap me-2"></i>BKGrade Calc
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="${pageContext.request.contextPath}/profile">
+                <i class="fa-solid fa-graduation-cap me-2"></i> BKGrade Calc
             </a>
-            <div class="ms-auto d-flex align-items-center">
-                <span class="text-white me-3 d-none d-md-inline">
-                    <i class="fa-solid fa-circle-user me-1"></i> Sinh viên DUT
-                </span>
-                <a href="${pageContext.request.contextPath}/login" class="btn btn-outline-light btn-sm">
-                    <i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất
+            <div class="ms-auto d-flex align-items-center gap-2">
+            <span class="text-white small me-2">
+                <i class="fa-solid fa-circle-user me-1"></i>
+                <c:out value="${sessionScope.currentUser.fullname}" default="Sinh viên DUT" />
+            </span>
+                <a href="${pageContext.request.contextPath}/profile" class="btn btn-outline-light btn-sm">
+                    <i class="fa-solid fa-user me-1"></i> Hồ sơ
+                </a>
+                <a href="${pageContext.request.contextPath}/logout" class="btn btn-warning btn-sm fw-bold">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Đăng xuất
                 </a>
             </div>
         </div>
