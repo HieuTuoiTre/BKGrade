@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vscode
+.idea
+target
+scripts
+docs
+database
+src/main/resources/db.properties
+*.md
+*.log
+*.tmp

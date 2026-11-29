@@ -1,9 +1,7 @@
 package com.gradecalc.model.Dao;
 import com.gradecalc.config.CustomConnectionPool;
-import com.gradecalc.model.Bean.Course;
 import com.gradecalc.model.Bean.User;
 
-import java.awt.*;
 import java.sql.*;
 
 public class UserDAO {

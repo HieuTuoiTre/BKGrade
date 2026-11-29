@@ -17,7 +17,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import com.gradecalc.config.CustomConnectionPool;
 import com.gradecalc.model.Bean.Grade;
 import com.gradecalc.model.Bean.SemesterSummary;
 import com.gradecalc.model.Bean.User;
@@ -169,6 +168,7 @@ public class GradeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         applySecurityHeaders(response);
+        response.setHeader("X-Served-By-Port", String.valueOf(request.getLocalPort()));
         ensureCsrfToken(request);
         consumeFlashMessages(request);
 
@@ -199,6 +199,7 @@ public class GradeController extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
         applySecurityHeaders(response);
+        response.setHeader("X-Served-By-Port", String.valueOf(request.getLocalPort()));
 
         String redirectTarget = request.getContextPath() + "/grades";
 

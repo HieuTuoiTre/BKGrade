@@ -115,7 +115,10 @@
     <!-- 5. CHÂN TRANG (FOOTER) -->
     <footer class="py-4 bg-dark text-white text-center">
         <div class="container">
-            <p class="mb-0 small">© 2026 BKGrade Calc. Dự án môn học Công nghệ Web.</p>
+            <p class="mb-0 small">
+                © 2026 BKGrade Calc. Dự án môn học Công nghệ Web.
+                <span class="badge bg-secondary ms-2">Node :${pageContext.request.localPort}</span>
+            </p>
         </div>
     </footer>
 
