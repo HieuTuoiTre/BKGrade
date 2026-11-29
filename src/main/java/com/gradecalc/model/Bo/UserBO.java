@@ -3,7 +3,6 @@ import com.gradecalc.model.Bean.User;
 import com.gradecalc.model.Dao.UserDAO;
 import org.mindrot.jbcrypt.BCrypt;
 
-import javax.print.DocFlavor;
 import java.sql.SQLException;
 
 public class UserBO {

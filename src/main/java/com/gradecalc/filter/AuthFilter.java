@@ -2,12 +2,11 @@ package com.gradecalc.filter;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
-import java.net.http.HttpRequest;
+
 
 //make sure that logged-in services are not accessible when not supposed to
 //apply to the paths that need login

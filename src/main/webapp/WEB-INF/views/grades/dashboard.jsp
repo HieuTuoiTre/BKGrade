@@ -737,6 +737,7 @@
     <footer class="py-3 bg-dark text-white text-center mt-auto">
         <div class="container-fluid px-lg-4">
             <small class="text-secondary">© 2026 DUT Grade Calculator. Phân hệ Bóc tách bảng điểm & Quản lý điểm DUT.</small>
+            <span class="badge bg-secondary ms-2">Node :${pageContext.request.localPort}</span>
         </div>
     </footer>
 

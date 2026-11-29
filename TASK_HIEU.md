@@ -19,7 +19,7 @@
 * [x] **Bước 5:** Bóc tách dữ liệu DUT 19 cột (`DutParserBO.java` - xử lý môn đang học, nhận diện môn 0 TC GDTC đạt).
 * [x] **Bước 6:** Engine tính điểm công thức & CPA chuẩn DUT (`GradeCalculatorBO.java` - chuẩn 82 TC, 3.23 CPA).
 * [x] **Bước 7:** Giao diện & Điều hướng (`GradeController.java`, `dashboard.jsp` - hiển thị trọn vẹn 16 cột với `container-fluid`, bảng có cột Công thức, modal có gợi ý công thức mẫu, tự động đồng bộ điểm 10 ➔ thang 4 ➔ chữ).
-* [ ] **Bước 8:** Cấu hình Cân bằng tải (Load Balancing) với Apache XAMPP & 2 node Tomcat (8080 & 8081).
+* [x] **Bước 8:** Cấu hình Cân bằng tải (Load Balancing) với Apache XAMPP & 2 node Tomcat (8080 & 8081, Sticky Session).
 * [ ] **Bước 9:** Deploy Public Internet qua Cloudflare Tunnel (`cloudflared`).
 
 ---
