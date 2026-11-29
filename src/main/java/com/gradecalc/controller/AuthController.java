@@ -48,29 +48,40 @@ public class AuthController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
         String path = request.getServletPath();
 
-        if ("/login".equals(path)){
-            handleLogin(request, response);
-        } else if ("/register".equals(path)){
-            handleRegister(request, response);
+        switch (path){
+            case "/login":
+                handleLogin(request, response);
+                break;
+            case "/register":
+                handleRegister(request, response);
+                break;
+            case "/profile":
+                handleUpdate(request, response);
+                break;
+            default:
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
     }
 
-    private void handleLogin(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
+    private void handleLogin(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
+
         try {
-            //check user's credential
             User user = userBO.login(username, password);
-            if (user != null){
-                HttpSession session = request.getSession();
+
+            if (user != null) {
+                HttpSession session = request.getSession(true);
                 session.setAttribute("currentUser", user);
                 response.sendRedirect(request.getContextPath() + "/grades");
-            }else {
-                request.setAttribute("Error","Sai tên đăng nhập hoặc mật khẩu.");
+            } else {
+                // Forward (do NOT sendRedirect) so errorMessage survives to login.jsp
+                request.setAttribute("errorMessage", "Tên đăng nhập hoặc mật khẩu không chính xác!");
                 request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp").forward(request, response);
             }
-        } catch (SQLException | InterruptedException e){
-            throw new ServletException("Lỗi kết nối cơ sở dữ liệu khi đăng nhập: ", e);
+        } catch (Exception e) {
+            throw new ServletException("Lỗi kết nối cơ sở dữ liệu khi đăng nhập", e);
         }
     }
 
@@ -93,6 +104,46 @@ public class AuthController extends HttpServlet {
         } catch (SQLException | InterruptedException e){
             throw new ServletException("Lỗi kết nối cơ sở dữ liệu khi đăng ký tài khoản: ", e);
         }
+    }
+
+    private void handleUpdate(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
+        HttpSession session = request.getSession(false);
+        User user = null;
+        if (session != null){
+            user = (User) session.getAttribute("currentUser");
+        }
+        if (user == null){
+            response.sendRedirect(request.getContextPath() + "/login?error=unauthorized");
+            return;
+        }
+
+        String action = request.getParameter("action");
+        try {
+            if ("updateProfile".equals(action)) {
+                String newFullname = request.getParameter("fullname");
+                userBO.updateFullname(user, newFullname);
+                session.setAttribute("currentUser", user);
+                request.setAttribute("successMessage", "Cập nhật họ và tên thành công!");
+
+            } else if ("changePassword".equals(action)) {
+                request.setAttribute("activeTab", "password");
+                String currentPw = request.getParameter("currentPassword");
+                String newPw = request.getParameter("newPassword");
+                String confirmPw = request.getParameter("confirmPassword");
+
+                userBO.updatePassword(user.getUsername(), currentPw, newPw, confirmPw);
+
+                session.invalidate();
+                response.sendRedirect(request.getContextPath() + "/?passwordChanged=true");
+                return;
+            }
+        } catch (IllegalArgumentException e) {
+            request.setAttribute("errorMessage", e.getMessage());
+        } catch (Exception e) {
+            throw new ServletException("Lỗi hệ thống khi cập nhật hồ sơ", e);
+        }
+
+        request.getRequestDispatcher("/WEB-INF/views/auth/profile.jsp").forward(request, response);
     }
 
 }

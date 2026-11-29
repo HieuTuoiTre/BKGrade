@@ -178,6 +178,11 @@
                                         </button>
                                     </div>
                                     <div class="form-text">Tối thiểu 6 ký tự.</div>
+                                    <%--same password in all 3 fields--%>
+                                    <div id="samePwFeedback" class="text-danger small mt-1 d-none">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        Mật khẩu mới không được trùng với mật khẩu hiện tại!
+                                    </div>
                                 </div>
 
                                 <div class="mb-4">
@@ -232,14 +237,31 @@
 
     // Kiểm tra khớp mật khẩu mới trước khi gửi form
     document.getElementById('changePasswordForm').addEventListener('submit', function (e) {
+        const currentPw = document.getElementById('currentPassword').value;
         const newPw = document.getElementById('newPassword').value;
         const confirmPw = document.getElementById('confirmPassword').value;
-        const feedback = document.getElementById('pwMismatchFeedback');
-        if (newPw !== confirmPw) {
-            e.preventDefault();
-            feedback.classList.remove('d-none');
+
+        const sameFeedback = document.getElementById('samePwFeedback');
+        const mismatchFeedback = document.getElementById('pwMismatchFeedback');
+
+        let hasError = false;
+
+        if (currentPw && newPw && currentPw === newPw) {
+            sameFeedback.classList.remove('d-none');
+            hasError = true;
         } else {
-            feedback.classList.add('d-none');
+            sameFeedback.classList.add('d-none');
+        }
+
+        if (newPw !== confirmPw) {
+            mismatchFeedback.classList.remove('d-none');
+            hasError = true;
+        } else {
+            mismatchFeedback.classList.add('d-none');
+        }
+
+        if (hasError) {
+            e.preventDefault();
         }
     });
 </script>

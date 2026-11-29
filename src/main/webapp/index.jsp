@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -24,6 +25,17 @@
             </div>
         </div>
     </nav>
+
+    <%--new welcome message if password was changed--%>
+    <c:if test="${param.passwordChanged == 'true'}">
+        <div class="container mt-3">
+            <div class="alert alert-success alert-dismissible fade show shadow-sm mb-0" role="alert">
+                <i class="fa-solid fa-circle-check me-2"></i>
+                Đổi mật khẩu thành công! Vui lòng đăng nhập lại bằng mật khẩu mới.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </c:if>
 
     <!-- 2. HERO BANNER -->
     <header class="py-5 bg-white text-center border-bottom">
