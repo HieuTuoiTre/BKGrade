@@ -52,6 +52,39 @@ public class GradeController extends HttpServlet {
         return null;
     }
 
+    private void applySecurityHeaders(HttpServletResponse response) {
+        response.setHeader("X-Content-Type-Options", "nosniff");
+        response.setHeader("X-Frame-Options", "DENY");
+        response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    }
+
+    private String ensureCsrfToken(HttpServletRequest request) {
+        HttpSession session = request.getSession(true);
+        String token = (String) session.getAttribute(CSRF_TOKEN_ATTR);
+        if (token == null || token.isEmpty()) {
+            byte[] bytes = new byte[32];
+            SECURE_RANDOM.nextBytes(bytes);
+            token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+            session.setAttribute(CSRF_TOKEN_ATTR, token);
+        }
+        return token;
+    }
+
+    private boolean isValidCsrfToken(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            return false;
+        }
+        String expected = (String) session.getAttribute(CSRF_TOKEN_ATTR);
+        String actual = request.getParameter("csrfToken");
+        if (expected == null || actual == null) {
+            return false;
+        }
+        return MessageDigest.isEqual(
+                expected.getBytes(StandardCharsets.UTF_8),
+                actual.getBytes(StandardCharsets.UTF_8));
+    }
+
     private Double parseDoubleParam(HttpServletRequest request, String paramName) {
         String val = request.getParameter(paramName);
         if (val == null || val.trim().isEmpty()) {
