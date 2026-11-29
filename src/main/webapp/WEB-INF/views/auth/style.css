@@ -6,7 +6,6 @@ h1, .form-field, .container{
     display: flex;
     align-items: center;
     justify-content: center;
-
 }
 
 label{
@@ -19,6 +18,17 @@ label{
     gap: 20px;
 }
 
-.button{
+.box, .button{
     border-radius: 25px;
+}
+
+.box{
+    height: 15px;
+}
+
+.button{
+    padding: 8px;
+    border: 3px solid rgb(0, 89, 255);
+    background-color: aliceblue;
+    font-weight: 600;
 }

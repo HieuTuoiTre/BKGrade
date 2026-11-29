@@ -27,7 +27,7 @@ public class AuthController extends HttpServlet {
                 request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp").forward(request, response);
                 break;
             case "/register":
-                request.getRequestDispatcher("/WEB-INF/views/auth/register.html").forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/views/auth/register.jsp").forward(request, response);
                 break;
             case "/profile":
                 request.getRequestDispatcher("/WEB-INF/views/auth/profile.jsp").forward(request, response);

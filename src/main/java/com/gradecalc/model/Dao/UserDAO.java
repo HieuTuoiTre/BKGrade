@@ -19,7 +19,7 @@ public class UserDAO {
                         int id = rs.getInt("id");
                         String fullname = rs.getString("fullname");
                         String password = rs.getString("password");
-                        return new User(id, fullname, username, password);
+                        return new User(id, username, password, fullname);
                     }
                     return null;
                 }
