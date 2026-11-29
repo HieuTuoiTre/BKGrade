@@ -1,0 +1,48 @@
+services:
+  tomcat-node1:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: bkgrade-tomcat-node1
+    environment:
+      PORT: "8080"
+      JVM_ROUTE: "node1"
+      DB_URL: "${DB_URL}"
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  tomcat-node2:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: bkgrade-tomcat-node2
+    environment:
+      PORT: "8081"
+      JVM_ROUTE: "node2"
+      DB_URL: "${DB_URL}"
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+  apache-lb:
+    image: httpd:2.4-alpine
+    container_name: bkgrade-apache-lb
+    ports:
+      - "80:80"
+    volumes:
+      - ./apache-docker-lb.conf:/usr/local/apache2/conf/extra/apache-docker-lb.conf:ro
+    depends_on:
+      - tomcat-node1
+      - tomcat-node2
+    command: >
+      sh -c "
+        sed -i -E 's/^#(LoadModule (proxy_module|proxy_http_module|proxy_balancer_module|lbmethod_byrequests_module|slotmem_shm_module) )/\1/' /usr/local/apache2/conf/httpd.conf &&
+        grep -q 'apache-docker-lb.conf' /usr/local/apache2/conf/httpd.conf || echo 'Include conf/extra/apache-docker-lb.conf' >> /usr/local/apache2/conf/httpd.conf &&
+        httpd-foreground
+      "
+    restart: unless-stopped

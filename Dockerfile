@@ -15,11 +15,13 @@ FROM tomcat:9.0-jdk21-temurin-jammy
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/grade-calculator.war /usr/local/tomcat/webapps/ROOT.war
 
-# Cấu hình port động của Render ($PORT) và RemoteIpValve nhận HTTPS từ Reverse Proxy
+# Cấu hình port động ($PORT), tắt shutdown port 8005, bật jvmRoute cho Sticky Session, và RemoteIpValve nhận HTTPS từ Reverse Proxy
 RUN sed -i 's/port="8080"/port="${port.http}"/' /usr/local/tomcat/conf/server.xml && \
+    sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml && \
+    sed -i 's/<Engine name="Catalina" defaultHost="localhost">/<Engine name="Catalina" defaultHost="localhost" jvmRoute="${jvm.route}">/' /usr/local/tomcat/conf/server.xml && \
     sed -i '/<\/Host>/i \        <Valve className="org.apache.catalina.valves.RemoteIpValve" protocolHeader="X-Forwarded-Proto" />' /usr/local/tomcat/conf/server.xml
 
 EXPOSE 8080
 
-# Giới hạn RAM phù hợp gói Free 512MB của Render
-CMD ["sh", "-c", "export CATALINA_OPTS=\"-Dport.http=${PORT:-8080} -Xms128m -Xmx320m\"; exec catalina.sh run"]
+# Giới hạn RAM phù hợp gói Free 512MB của Render, hỗ trợ JVM_ROUTE cho cụm Docker LB
+CMD ["sh", "-c", "export CATALINA_OPTS=\"-Dport.http=${PORT:-8080} -Djvm.route=${JVM_ROUTE:-node1} -Xms128m -Xmx320m\"; exec catalina.sh run"]

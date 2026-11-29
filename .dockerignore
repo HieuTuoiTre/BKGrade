@@ -6,6 +6,7 @@ target
 scripts
 docs
 database
+deploy
 src/main/resources/db.properties
 *.md
 *.log
