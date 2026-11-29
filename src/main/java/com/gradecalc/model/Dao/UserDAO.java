@@ -85,4 +85,38 @@ public class UserDAO {
             }
         }
     }
+
+    public boolean updateFullname(int id, String newFullname) throws SQLException, InterruptedException{
+        Connection connection = null;
+        String sql = "UPDATE users SET fullname = ? WHERE id = ?";
+        try {
+            connection = CustomConnectionPool.getInstance().getConnection();
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+                preparedStatement.setString(1, newFullname);
+                preparedStatement.setInt(2, id);
+                return preparedStatement.executeUpdate() > 0;
+            }
+        } finally {
+            if (connection != null){
+                CustomConnectionPool.getInstance().releaseConnection(connection);
+            }
+        }
+    }
+
+    public boolean updatePassword(int id, String newHashedPassword) throws SQLException, InterruptedException{
+        Connection connection = null;
+        String sql = "UPDATE users SET password = ? WHERE id = ?";
+        try {
+            connection = CustomConnectionPool.getInstance().getConnection();
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+                preparedStatement.setString(1, newHashedPassword);
+                preparedStatement.setInt(2, id);
+                return preparedStatement.executeUpdate() > 0;
+            }
+        } finally {
+            if (connection != null){
+                CustomConnectionPool.getInstance().releaseConnection(connection);
+            }
+        }
+    }
 }
