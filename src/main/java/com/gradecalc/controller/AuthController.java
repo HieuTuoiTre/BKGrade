@@ -100,7 +100,7 @@ public class AuthController extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/login?registered=true");
         } catch (IllegalArgumentException e) {
             request.setAttribute("errorMessage", e.getMessage());
-            request.getRequestDispatcher("/WEB-INF/views/auth/register.html").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/auth/register.jsp").forward(request, response);
         } catch (SQLException | InterruptedException e){
             throw new ServletException("Lỗi kết nối cơ sở dữ liệu khi đăng ký tài khoản: ", e);
         }
